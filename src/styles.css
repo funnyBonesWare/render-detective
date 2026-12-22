@@ -1,0 +1,238 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-evidence: var(--evidence);
+  --color-evidence-deep: var(--evidence-deep);
+  --color-evidence-pale: var(--evidence-pale);
+  --color-wrong: var(--wrong);
+  --color-wrong-pale: var(--wrong-pale);
+  --color-cleared: var(--cleared);
+  --color-cleared-pale: var(--cleared-pale);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Evidence table palette. Hex in comments is the source value. */
+  --desk: oklch(0.9119 0.0102 238.52); /* #DCE3E8 */
+  --sheet: oklch(1 0 0); /* #FFFFFF */
+  --ink: oklch(0.2522 0.0562 264); /* #14213D */
+  --ink-soft: oklch(0.4385 0.0442 264.67); /* #46526B */
+  --evidence: oklch(0.8498 0.1739 86.55); /* #FFC400 */
+  --evidence-deep: oklch(0.7517 0.1538 86.36); /* #D9A600 */
+  --evidence-pale: oklch(0.961 0.0679 96.59); /* #FFF3BF */
+  --wrong: oklch(0.5304 0.2074 22.32); /* #C8102E */
+  --wrong-pale: oklch(0.9492 0.02 5.99); /* #FBE9EC */
+  --cleared: oklch(0.5192 0.0964 166.23); /* #1F7A5C */
+  --cleared-pale: oklch(0.947 0.0153 171.05); /* #E4F1EC */
+  --line: oklch(0.7827 0.0195 243.04); /* #AEBAC4 */
+  --tint: oklch(0.9654 0.0042 236.5); /* #F1F4F6 */
+
+  --radius: 0.25rem;
+  --background: var(--desk);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: var(--ink);
+  --primary-foreground: var(--sheet);
+  --secondary: var(--tint);
+  --secondary-foreground: var(--ink);
+  --muted: var(--tint);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--evidence-pale);
+  --accent-foreground: var(--ink);
+  --destructive: var(--wrong);
+  --destructive-foreground: var(--sheet);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--ink);
+  --chart-1: var(--evidence);
+  --chart-2: var(--cleared);
+  --chart-3: var(--ink);
+  --chart-4: var(--wrong);
+  --chart-5: var(--ink-soft);
+  --sidebar: var(--sheet);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--sheet);
+  --sidebar-accent: var(--evidence-pale);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--ink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+/* Archivo, slightly condensed. */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 88%;
+  letter-spacing: -0.005em;
+}
+
+/* Component tree: thin drawn lines join each node to its parent. */
+.tree,
+.tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tree ul {
+  --indent: 1.5rem;
+  --gap: 0.5rem;
+  margin-left: 1.25rem;
+}
+.tree ul > li {
+  position: relative;
+  padding-left: var(--indent);
+  padding-top: var(--gap);
+}
+.tree ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 1.5px solid var(--ink);
+}
+.tree ul > li:last-child::before {
+  bottom: auto;
+  height: calc(var(--gap) + 1.5rem);
+}
+.tree ul > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--gap) + 1.5rem);
+  width: var(--indent);
+  border-top: 1.5px solid var(--ink);
+}
+@media (max-width: 420px) {
+  .tree ul {
+    --indent: 0.875rem;
+    margin-left: 0.75rem;
+  }
+}
+
+/* Evidence marker: drops and settles when a node is marked. */
+@keyframes tent-settle {
+  0% {
+    transform: translateY(-14px) rotate(-12deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(1px) rotate(4deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translateY(-1px) rotate(-1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.tent-settle {
+  transform-origin: 50% 100%;
+  animation: tent-settle 260ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tent-settle {
+    animation: none;
+  }
+}
