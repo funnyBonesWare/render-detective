@@ -277,9 +277,10 @@ export function Game() {
       <footer className="mt-auto flex flex-wrap items-center justify-center gap-x-4 pt-2 text-sm text-ink-soft">
         <p>
           Built by{" "}
-          <a href="https://sahilsiddiqui.xyz" className="inline-block py-1 underline">
+          <a href="https://sahilsiddiqui.xyz/" className="inline-block py-1 underline">
             Sahil Siddiqui
           </a>
+          , senior frontend developer
         </p>
         <a
           href="https://github.com/funnyBonesWare/render-detective"

@@ -36,4 +36,4 @@ Add an entry to `CASES` in `src/game/cases.tsx` with a title, trigger text, tree
 
 ## Author
 
-Built by Sahil Siddiqui (https://sahilsiddiqui.xyz).
+Built by [Sahil Siddiqui](https://sahilsiddiqui.xyz/), senior frontend developer.

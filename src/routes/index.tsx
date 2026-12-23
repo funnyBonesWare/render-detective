@@ -9,6 +9,28 @@ const IMAGE = `${URL}og.png`;
 const IMAGE_ALT =
   "Render Detective: a component tree with numbered yellow evidence markers, beside the question Which components re-render?";
 
+/** Tells search engines and AI assistants what this is and who made it. */
+const STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Render Detective",
+  description: DESCRIPTION,
+  url: URL,
+  image: IMAGE,
+  applicationCategory: "GameApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  sameAs: "https://github.com/funnyBonesWare/render-detective",
+  author: {
+    "@type": "Person",
+    "@id": "https://sahilsiddiqui.xyz/#person",
+    name: "Sahil Siddiqui",
+    jobTitle: "Senior Frontend Developer",
+    url: "https://sahilsiddiqui.xyz/",
+  },
+});
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -27,6 +49,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image:alt", content: IMAGE_ALT },
     ],
     links: [{ rel: "canonical", href: URL }],
+    scripts: [{ type: "application/ld+json", children: STRUCTURED_DATA }],
   }),
   component: Index,
 });
